@@ -1,4 +1,4 @@
-﻿#include "httpClient.h"
+#include "httpClient.h"
 #include <curl/curl.h>
 #include <sstream>
 #include <iostream>
@@ -16,7 +16,7 @@ std::future<std::string> GetAllScoresAsync() {
         if (!curl) return "CURL初期化エラー";
 
         std::string response;
-        curl_easy_setopt(curl, CURLOPT_URL, "http://localhost:3000/scores"); // URLを変更
+		curl_easy_setopt(curl, CURLOPT_URL, "https://ranking-api-khaki.vercel.app/scores");
         curl_easy_setopt(curl, CURLOPT_HTTPGET, 1L);
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, WriteCallback);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
@@ -45,7 +45,7 @@ std::future<std::string> PostScoreAsync(int score) { // 引数をint型のscore�
         headers = curl_slist_append(headers, "Content-Type: application/json");
 
         std::string response;
-        curl_easy_setopt(curl, CURLOPT_URL, "http://localhost:3000/scores"); // URLを変更
+		curl_easy_setopt(curl, CURLOPT_URL, "https://ranking-api-khaki.vercel.app/scores");
         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
         curl_easy_setopt(curl, CURLOPT_POST, 1L);
         curl_easy_setopt(curl, CURLOPT_POSTFIELDS, bodyStr.c_str());
