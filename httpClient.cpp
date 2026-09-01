@@ -54,6 +54,7 @@ std::future<std::string> PostScoreAsync(int score) { // 引数をint型のscore�
 
         CURLcode res = curl_easy_perform(curl);
 
+
         curl_slist_free_all(headers);
         curl_easy_cleanup(curl);
 
